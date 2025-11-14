@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>E-Commerce Portal</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+        }
+        /* Navigation Menu */
+        nav {
+            background: #333;
+            padding: 10px;
+            text-align: center;
+        }
+        nav a {
+            color: white;
+            margin: 15px;
+            text-decoration: none;
+            font-size: 18px;
+        }
+        nav a:hover {
+            color: yellow;
+        }
+
+        /* Sections */
+        section {
+            background: white;
+            margin: 20px;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        /* Forms */
+        input, button {
+            padding: 10px;
+            margin: 5px;
+            width: 95%;
+            border: 1px solid #aaa;
+            border-radius: 5px;
+        }
+        button {
+            cursor: pointer;
+            background: #333;
+            color: white;
+        }
+        button:hover {
+            background: #555;
+        }
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation Menu -->
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#products">Product Items</a>
+        <a href="#contact">Contact Us</a>
+        <a href="#about">About Us</a>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home">
+        <h2>Welcome to Our E-Commerce Portal</h2>
+        <p>Your one-stop online shopping destination!</p>
+    </section>
+
+    <!-- Product Items -->
+    <section id="products">
+        <h2>Product Items</h2>
+        <ul>
+            <li>Smartphone</li>
+            <li>Laptop</li>
+            <li>Smart Watch</li>
+            <li>Headphones</li>
+        </ul>
+    </section>
+
+    <!-- User Registration -->
+    <section id="register">
+        <h2>User Registration</h2>
+        <p class="error" id="regError"></p>
+        <input type="text" id="regName" placeholder="Enter Name">
+        <input type="email" id="regEmail" placeholder="Enter Email">
+        <input type="password" id="regPass" placeholder="Enter Password">
+        <button onclick="register()">Register</button>
+    </section>
+
+    <!-- Login Form -->
+    <section id="login">
+        <h2>Login</h2>
+        <p class="error" id="loginError"></p>
+        <input type="email" id="loginEmail" placeholder="Enter Email">
+        <input type="password" id="loginPass" placeholder="Enter Password">
+        <button onclick="login()">Login</button>
+    </section>
+
+    <!-- Orders List -->
+    <section id="orders">
+        <h2>Orders List</h2>
+        <ul>
+            <li>Order #1023 – Laptop</li>
+            <li>Order #1029 – Headphones</li>
+        </ul>
+    </section>
+
+    <!-- Wishlist -->
+    <section id="wishlist">
+        <h2>Wishlist</h2>
+        <ul>
+            <li>iPhone 15</li>
+            <li>Gaming Laptop</li>
+        </ul>
+    </section>
+
+    <!-- Comments & Reviews -->
+    <section id="reviews">
+        <h2>Comments & Reviews</h2>
+        <ul>
+            <li>⭐ Great product quality!</li>
+            <li>⭐ Fast delivery service.</li>
+        </ul>
+    </section>
+
+    <!-- Customer Care -->
+    <section id="customercare">
+        <h2>Customer Care</h2>
+        <p>Email: support@ecommerce.com</p>
+        <p>Phone: +91 9876543210</p>
+    </section>
+
+    <!-- Reporting -->
+    <section id="report">
+        <h2>Report Issue</h2>
+        <p>If you face any issues, please report to support team.</p>
+    </section>
+
+    <!-- Contact Us -->
+    <section id="contact">
+        <h2>Contact Us</h2>
+        <p>Email: info@ecommerce.com</p>
+    </section>
+
+    <!-- About Us -->
+    <section id="about">
+        <h2>About Us</h2>
+        <p>We are India's most trusted online shopping portal.</p>
+    </section>
+
+    <!-- JavaScript Validation -->
+    <script>
+        function register() {
+            let name = document.getElementById("regName").value;
+            let email = document.getElementById("regEmail").value;
+            let pass = document.getElementById("regPass").value;
+            let error = document.getElementById("regError");
+
+            if (name === "" || email === "" || pass === "") {
+                error.textContent = "All fields are required!";
+                return;
+            }
+            if (pass.length < 6) {
+                error.textContent = "Password must be at least 6 characters!";
+                return;
+            }
+
+            error.textContent = "Registration Successful!";
+        }
+
+        function login() {
+            let email = document.getElementById("loginEmail").value;
+            let pass = document.getElementById("loginPass").value;
+            let error = document.getElementById("loginError");
+
+            if (email === "" || pass === "") {
+                error.textContent = "All fields are required!";
+                return;
+            }
+            if (pass.length < 6) {
+                error.textContent = "Invalid Password!";
+                return;
+            }
+
+            error.textContent = "Login Successful!";
+        }
+    </script>
+
+</body>
+</html>
